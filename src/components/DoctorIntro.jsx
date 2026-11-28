@@ -1,4 +1,4 @@
-import { ArrowRight, Brain, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { DOCTOR_PROFILE, SITE_META } from '../data/siteData';
 import { Link } from '../context/RouterContext';
 import TiltGlassCard from './TiltGlassCard';
@@ -20,9 +20,13 @@ export default function DoctorIntro() {
 
       <div className="container">
         <div className="doctor-ref-panel glass-surface reflective-border reveal-up">
-          {/* Brain Silhouette Watermark on Right */}
+          {/* 3D Holographic Brain Silhouette Watermark on Right */}
           <div className="doctor-brain-bg" aria-hidden="true">
-            <Brain size={240} strokeWidth={1} color="rgba(7, 89, 216, 0.08)" />
+            <img
+              src="/glowing-brain-3d.png"
+              alt=""
+              style={{ width: '280px', height: 'auto', opacity: 0.45, filter: 'drop-shadow(0 0 25px rgba(69, 201, 255, 0.5))' }}
+            />
           </div>
 
           <div className="doctor-ref-grid">

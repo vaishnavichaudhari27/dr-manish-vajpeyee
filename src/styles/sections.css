@@ -327,34 +327,39 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 440px;
+  min-height: 460px;
 }
-.hero-neural-ring {
+.hero-neural-ring-asset {
   position: absolute;
-  width: 440px;
-  height: 240px;
-  border-radius: 50%;
-  border: 2px solid rgba(69, 201, 255, 0.55);
-  box-shadow: 0 0 40px rgba(69, 201, 255, 0.4), inset 0 0 30px rgba(142, 168, 255, 0.3);
-  transform: rotate(-18deg);
+  top: 50%;
+  left: 50%;
+  transform: translate(-45%, -50%) rotate(-12deg);
+  width: 520px;
+  max-width: 130%;
+  height: auto;
   pointer-events: none;
-  animation: ringFloat 6s ease-in-out infinite alternate;
+  z-index: 1;
+  filter: drop-shadow(0 0 35px rgba(69, 201, 255, 0.7)) drop-shadow(0 0 50px rgba(142, 168, 255, 0.5));
+  animation: ringFloat 7s ease-in-out infinite alternate;
+}
+.hero-3d-brain-asset {
+  position: absolute;
+  top: 5%;
+  left: -10px;
+  width: 290px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 45px rgba(69, 201, 255, 0.85)) drop-shadow(0 0 80px rgba(7, 89, 216, 0.6));
+  animation: brainGlow 4.5s ease-in-out infinite alternate;
 }
 @keyframes ringFloat {
-  0% { transform: rotate(-18deg) scale(0.98); opacity: 0.7; }
-  100% { transform: rotate(-14deg) scale(1.03); opacity: 1; }
-}
-.hero-brain-watermark {
-  position: absolute;
-  top: 10%;
-  left: -20px;
-  pointer-events: none;
-  filter: drop-shadow(0 0 35px rgba(69, 201, 255, 0.8));
-  animation: brainGlow 4s ease-in-out infinite alternate;
+  0% { transform: translate(-45%, -50%) rotate(-14deg) scale(0.97); opacity: 0.8; }
+  100% { transform: translate(-45%, -50%) rotate(-8deg) scale(1.04); opacity: 1; }
 }
 @keyframes brainGlow {
-  0% { filter: drop-shadow(0 0 25px rgba(69, 201, 255, 0.6)); }
-  100% { filter: drop-shadow(0 0 50px rgba(69, 201, 255, 0.95)); }
+  0% { transform: translateY(0) scale(0.98); filter: drop-shadow(0 0 35px rgba(69, 201, 255, 0.7)); }
+  100% { transform: translateY(-8px) scale(1.03); filter: drop-shadow(0 0 65px rgba(69, 201, 255, 0.95)) drop-shadow(0 0 90px rgba(7, 89, 216, 0.8)); }
 }
 
 .hero-portrait-frame {

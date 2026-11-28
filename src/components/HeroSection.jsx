@@ -147,12 +147,23 @@ export default function HeroSection() {
 
           {/* Right 3D Portrait & Neural Backdrop Stage */}
           <div className="hero-visual-stage hero-parallax">
-            <div className="hero-neural-ring" aria-hidden="true" />
-            <div className="hero-brain-watermark" aria-hidden="true">
-              <Brain size={210} strokeWidth={1.1} color="rgba(69, 201, 255, 0.28)" />
-            </div>
+            {/* 3D Glowing Neural Rings Asset */}
+            <img
+              src="/glowing-neural-ring.png"
+              alt=""
+              className="hero-neural-ring-asset"
+              aria-hidden="true"
+            />
 
-            <div style={{ position: 'relative', width: '100%', maxWidth: '400px', zIndex: 2 }}>
+            {/* 3D Holographic Brain Asset */}
+            <img
+              src="/glowing-brain-3d.png"
+              alt="3D Holographic Neural Brain"
+              className="hero-3d-brain-asset"
+              aria-hidden="true"
+            />
+
+            <div style={{ position: 'relative', width: '100%', maxWidth: '380px', zIndex: 3 }}>
               {/* 3D Tilt Portrait Frame (Original Doctor Photo Preserved) */}
               <TiltGlassCard dark maxTilt={8} className="hero-portrait-frame">
                 <img
