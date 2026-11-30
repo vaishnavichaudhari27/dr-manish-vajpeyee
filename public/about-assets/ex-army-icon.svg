@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="52" fill="#F0FDFA" stroke="#0D9488" stroke-width="5"/>
+  <!-- Peaked teal cap -->
+  <path d="M34 54C34 38 46 32 60 32C74 32 86 38 86 54L84 62C72 58 48 58 36 62L34 54Z" fill="#0D9488"/>
+  <path d="M32 62C44 58 76 58 88 62C90 68 86 76 78 80C70 82 60 82 52 80C42 76 30 68 32 62Z" fill="#115E59"/>
+  <!-- Star -->
+  <circle cx="60" cy="46" r="6" fill="#042F2E"/>
+  <polygon points="60,42 61.5,45 64.5,45.5 62,48 62.5,51 60,49.5 57.5,51 58,48 55.5,45.5 58.5,45" fill="#FFFFFF"/>
+</svg>

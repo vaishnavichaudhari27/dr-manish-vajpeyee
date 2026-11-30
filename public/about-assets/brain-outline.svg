@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <path d="M74 24C68 18 56 16 46 22C34 28 30 42 34 54C26 58 22 68 24 78C26 88 34 94 42 96C40 104 46 114 56 116C66 118 74 112 76 104M86 24C92 18 104 16 114 22C126 28 130 42 126 54C134 58 138 68 136 78C134 88 126 94 118 96C120 104 114 114 104 116C94 118 86 112 84 104" stroke="#93C5FD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <!-- Brain folds inside -->
+  <path d="M54 36C46 42 46 54 54 58C62 62 64 74 54 82M106 36C114 42 114 54 106 58C98 62 96 74 106 82" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M76 40C68 48 70 64 62 70M84 40C92 48 90 64 98 70" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M78 20V120" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 8" opacity="0.6"/>
+</svg>

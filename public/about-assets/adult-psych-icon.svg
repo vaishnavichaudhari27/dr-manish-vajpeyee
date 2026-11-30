@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="54" fill="#FCE7F3"/>
+  <!-- Head silhouette outline facing left -->
+  <path d="M72 30C52 30 40 42 40 58C40 64 42 68 40 70C36 74 33 74 33 77C33 80 38 82 40 82C43 82 44 85 46 88C48 91 52 92 56 92L58 98H82V86C86 80 88 72 88 58C88 42 82 30 72 30Z" stroke="#7C3AED" stroke-width="4" fill="#FFFFFF" stroke-linejoin="round"/>
+  <!-- Brain cortex inside in purple -->
+  <path d="M54 50C50 48 50 42 56 40C62 38 66 42 66 45C68 42 74 42 76 46C78 50 74 54 74 56C78 56 80 62 76 66C72 70 68 68 64 66C62 70 56 70 54 66C50 66 48 60 52 56C48 54 50 50 54 50Z" fill="#C4B5FD" stroke="#7C3AED" stroke-width="2.5"/>
+  <path d="M58 48C62 52 68 50 72 54M56 58C60 58 64 62 68 60" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+</svg>

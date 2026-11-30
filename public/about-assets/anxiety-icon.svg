@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="54" fill="#E0F2FE"/>
+  <!-- Cloud outline -->
+  <path d="M38 66C32 66 28 62 28 56C28 50 32 46 38 46C39 40 44 34 52 34C60 34 66 38 68 44C71 42 75 42 78 45C83 48 84 54 82 58C88 59 92 64 90 70C88 76 83 78 76 78H38C32 78 28 72 28 66" fill="#FFFFFF" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Lightning bolt striking down -->
+  <polygon points="62,56 48,74 58,74 52,94 72,70 60,70" fill="#0284C7" stroke="#0369A1" stroke-width="2" stroke-linejoin="round"/>
+</svg>

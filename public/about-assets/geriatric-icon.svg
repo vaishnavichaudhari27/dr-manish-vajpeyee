@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="54" fill="#E0F2FE"/>
+  <!-- Elderly Man (Left) -->
+  <circle cx="44" cy="44" r="14" fill="#FFEDD5"/>
+  <!-- White hair -->
+  <path d="M30 42C30 32 36 28 44 28C52 28 58 32 58 42C58 44 54 36 44 36C34 36 30 44 30 42Z" fill="#E2E8F0"/>
+  <!-- Glasses -->
+  <rect x="35" y="42" width="7" height="6" rx="2" stroke="#0F172A" stroke-width="1.8" fill="none"/>
+  <rect x="46" y="42" width="7" height="6" rx="2" stroke="#0F172A" stroke-width="1.8" fill="none"/>
+  <line x1="42" y1="45" x2="46" y2="45" stroke="#0F172A" stroke-width="1.8"/>
+  <!-- Smile -->
+  <path d="M40 52Q44 55 48 52" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- Blue Shirt -->
+  <path d="M22 84C22 68 32 62 44 62C50 62 55 64 58 68V84H22Z" fill="#0284C7"/>
+  <path d="M44 62V76" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Elderly Woman (Right) -->
+  <circle cx="76" cy="48" r="13" fill="#FFEDD5"/>
+  <!-- Grey styled hair -->
+  <path d="M63 46C63 35 68 31 76 31C84 31 89 35 89 46C92 48 88 38 76 38C64 38 60 48 63 46Z" fill="#CBD5E1"/>
+  <!-- Woman Glasses -->
+  <circle cx="72" cy="48" r="3.5" stroke="#0F172A" stroke-width="1.6" fill="none"/>
+  <circle cx="80" cy="48" r="3.5" stroke="#0F172A" stroke-width="1.6" fill="none"/>
+  <line x1="75.5" y1="48" x2="76.5" y2="48" stroke="#0F172A" stroke-width="1.6"/>
+  <!-- Smile -->
+  <path d="M73 55Q76 57 79 55" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- Orange / Coral dress -->
+  <path d="M60 84C60 70 66 65 76 65C86 65 96 70 96 84H60Z" fill="#EA580C"/>
+</svg>
