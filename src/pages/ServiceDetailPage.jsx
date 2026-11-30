@@ -4,16 +4,44 @@ import {
   CalendarCheck,
   CheckCircle2,
   ChevronDown,
+  Clock,
   Mail,
   MapPin,
   Phone,
   ShieldCheck,
   Sparkles,
+  Video,
 } from 'lucide-react';
 import { APPOINTMENT_DATA, SERVICES, SITE_META } from '../data/siteData';
 import { Link } from '../context/RouterContext';
-import ClinicLocations from '../components/ClinicLocations';
-import TiltGlassCard from '../components/TiltGlassCard';
+import '../styles/service-detail-page.css';
+
+const LOCATION_ITEMS = [
+  {
+    id: 'sirona',
+    name: "Sirona's Healing Centre, Wanowrie",
+    timing: 'Mon-Sat : 10:00am – 1:00pm',
+    note: 'Online Consultation On Appointment Basis.',
+    phoneDisplay: '8806767666',
+    phoneHref: 'tel:8806767666',
+  },
+  {
+    id: 'ruby-hall',
+    name: 'Ruby Hall Clinic, Wanowrie',
+    timing: 'Mon-Sat : 4:00pm – 8:00pm',
+    note: 'Online Consultation On Appointment Basis.',
+    phoneDisplay: '02066494949',
+    phoneHref: 'tel:02066494949',
+  },
+  {
+    id: 'inamdar',
+    name: 'Inamdar Multispeciality Hospital',
+    timing: 'Mon-Sat : 10:00am – 1:00pm',
+    note: 'Online Consultation On Appointment Basis.',
+    phoneDisplay: '8806767666',
+    phoneHref: 'tel:8806767666',
+  },
+];
 
 export default function ServiceDetailPage({ service }) {
   const [openFaq, setOpenFaq] = useState(0);
@@ -21,160 +49,156 @@ export default function ServiceDetailPage({ service }) {
   const relatedServices = SERVICES.filter((s) => s.id !== service.id);
 
   return (
-    <>
-      {/* Dark Navy Service Hero */}
-      <section className="inner-hero">
-        <div className="ambient-orb" style={{ width: '420px', height: '420px', background: 'rgba(7, 89, 216, 0.35)', top: '-120px', right: '-80px' }} aria-hidden="true" />
-        <div className="ambient-orb" style={{ width: '320px', height: '320px', background: 'rgba(69, 201, 255, 0.16)', bottom: '-80px', left: '-60px' }} aria-hidden="true" />
+    <div className="sdt-page-wrap">
+      {/* ─── 1. DARK HERO ─── */}
+      <section className="sdt-hero-section">
+        <div className="sdt-orb sdt-orb-1" aria-hidden="true" />
+        <div className="sdt-orb sdt-orb-2" aria-hidden="true" />
 
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link to="/services/">Services</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{service.title}</span>
-          </nav>
+        <div className="container">
+          <div className="sdt-hero-grid">
+            {/* Left */}
+            <div className="sdt-hero-left">
+              <nav className="sdt-breadcrumb" aria-label="Breadcrumb">
+                <Link to="/">Home</Link>
+                <span className="sep" aria-hidden="true">/</span>
+                <Link to="/services/">Services</Link>
+                <span className="sep" aria-hidden="true">/</span>
+                <span className="current" aria-current="page">{service.title}</span>
+              </nav>
 
-          <div className="service-hero-grid">
-            <div>
-              <div className="hero-pill-badge" style={{ marginTop: '14px' }}>
+              <div className="sdt-hero-badge" style={{ marginTop: '14px' }}>
                 <Sparkles size={15} color="#45C9FF" aria-hidden="true" />
                 <span>SPECIALIZED PSYCHIATRIC TREATMENT</span>
               </div>
-              <h1 className="inner-hero-title">{service.title}</h1>
-              <p className="inner-hero-subtitle" style={{ maxWidth: '640px' }}>
-                {service.intro}
-              </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
-                <Link to={SITE_META.contactUrl} className="btn-sky">
+              <h1 className="sdt-hero-title">{service.title}</h1>
+              <p className="sdt-hero-desc">{service.intro}</p>
+
+              <div className="sdt-hero-actions">
+                <Link to={SITE_META.contactUrl} className="btn-sdt-primary">
                   <CalendarCheck size={17} aria-hidden="true" />
                   <span>Make An Appointment</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-                <a href={SITE_META.primaryPhoneHref} className="btn-glass">
+                <a href={SITE_META.primaryPhoneHref} className="btn-sdt-glass">
                   <Phone size={16} color="#45C9FF" aria-hidden="true" />
                   <span>{SITE_META.primaryPhoneDisplay}</span>
                 </a>
               </div>
             </div>
 
-            <div className="service-hero-img-wrap glass-surface-dark reflective-border">
+            {/* Right image */}
+            <div className="sdt-hero-img-wrap">
               <img
                 src={service.heroImage}
                 alt={service.alt}
-                className="service-hero-img"
+                className="sdt-hero-img"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Content + Sidebar */}
-      <section className="inner-section">
+      {/* ─── 2. MAIN CONTENT + SIDEBAR ─── */}
+      <section className="sdt-content-section">
         <div className="container">
-          <div className="service-detail-layout">
-            {/* Left Main Content Column */}
-            <div className="service-detail-main">
-              {/* What Is Section */}
-              <article className="detail-card glass-surface reflective-border reveal-up">
-                <h2 className="detail-card-title">{service.whatIsTitle}</h2>
+          <div className="sdt-layout">
+            {/* Left main column */}
+            <div className="sdt-main-col">
+
+              {/* What Is */}
+              <article className="sdt-card">
+                <h2 className="sdt-card-title">{service.whatIsTitle}</h2>
                 {service.whatIs.map((para, i) => (
-                  <p key={i} className="detail-card-text">
-                    {para}
-                  </p>
+                  <p key={i} className="sdt-card-text">{para}</p>
                 ))}
               </article>
 
               {/* Lists: Symptoms / Types / Causes */}
               {service.lists.map((listBlock) => (
-                <article key={listBlock.heading} className="detail-card glass-surface reflective-border reveal-up">
-                  <h2 className="detail-card-title">{listBlock.heading}</h2>
-                  {listBlock.lead && <p className="detail-card-text">{listBlock.lead}</p>}
-                  <ul className="detail-bullet-grid">
+                <article key={listBlock.heading} className="sdt-card">
+                  <h2 className="sdt-card-title">{listBlock.heading}</h2>
+                  {listBlock.lead && <p className="sdt-card-text">{listBlock.lead}</p>}
+                  <ul className="sdt-bullet-grid">
                     {listBlock.items.map((item) => (
-                      <li key={item} className="detail-bullet-item">
+                      <li key={item} className="sdt-bullet-item">
                         <CheckCircle2 size={16} color="#0759D8" style={{ flexShrink: 0, marginTop: '3px' }} aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                   {listBlock.outro && (
-                    <p className="detail-card-text" style={{ marginTop: '14px' }}>
-                      {listBlock.outro}
-                    </p>
+                    <p className="sdt-card-text" style={{ marginTop: '14px' }}>{listBlock.outro}</p>
                   )}
                 </article>
               ))}
 
-              {/* Benefits of Professional Care */}
-              <article className="detail-card glass-surface reflective-border reveal-up">
-                <h2 className="detail-card-title">Benefits of Professional Care</h2>
-                <div className="detail-subcards-grid">
+              {/* Benefits */}
+              <article className="sdt-card">
+                <h2 className="sdt-card-title">Benefits of Professional Care</h2>
+                <div className="sdt-subcards-grid">
                   {service.benefits.map((b) => (
-                    <div key={b.title} className="detail-subcard">
-                      <h3 className="detail-subcard-title">{b.title}</h3>
-                      <p className="detail-subcard-text">{b.desc}</p>
+                    <div key={b.title} className="sdt-subcard">
+                      <h3 className="sdt-subcard-title">{b.title}</h3>
+                      <p className="sdt-subcard-text">{b.desc}</p>
                     </div>
                   ))}
                 </div>
               </article>
 
-              {/* Why Choose Dr. Manish Bajpayee */}
-              <article className="detail-card glass-surface reflective-border reveal-up">
-                <h2 className="detail-card-title">Why Choose Dr. Manish Bajpayee?</h2>
-                <div className="detail-subcards-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))' }}>
+              {/* Why Choose */}
+              <article className="sdt-card">
+                <h2 className="sdt-card-title">Why Choose Dr. Manish Bajpayee?</h2>
+                <div className="sdt-subcards-grid">
                   {service.whyChoose.map((w) => (
-                    <div key={w.title} className="detail-subcard">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                    <div key={w.title} className="sdt-subcard">
+                      <div className="sdt-subcard-header">
                         <ShieldCheck size={17} color="#0759D8" aria-hidden="true" />
-                        <h3 className="detail-subcard-title" style={{ marginBottom: 0 }}>{w.title}</h3>
+                        <h3 className="sdt-subcard-title" style={{ marginBottom: 0 }}>{w.title}</h3>
                       </div>
-                      <p className="detail-subcard-text">{w.desc}</p>
+                      <p className="sdt-subcard-text">{w.desc}</p>
                     </div>
                   ))}
                 </div>
               </article>
 
-              {/* Wellness Tips / Areas */}
-              <article className="detail-card glass-surface reflective-border reveal-up">
-                <h2 className="detail-card-title">{service.tipsHeading}</h2>
-                <ul className="detail-bullet-grid">
+              {/* Tips */}
+              <article className="sdt-card">
+                <h2 className="sdt-card-title">{service.tipsHeading}</h2>
+                <ul className="sdt-bullet-grid">
                   {service.tips.map((tip) => (
-                    <li key={tip} className="detail-bullet-item">
+                    <li key={tip} className="sdt-bullet-item">
                       <CheckCircle2 size={16} color="#0759D8" style={{ flexShrink: 0, marginTop: '3px' }} aria-hidden="true" />
                       <span>{tip}</span>
                     </li>
                   ))}
                 </ul>
                 {service.tipsOutro && (
-                  <p className="detail-card-text" style={{ marginTop: '14px' }}>
-                    {service.tipsOutro}
-                  </p>
+                  <p className="sdt-card-text" style={{ marginTop: '14px' }}>{service.tipsOutro}</p>
                 )}
               </article>
 
               {/* Conclusion */}
-              <article className="detail-card detail-conclusion-card reveal-up">
-                <h2 className="detail-card-title" style={{ color: '#FFFFFF' }}>Conclusion</h2>
-                <p className="detail-card-text" style={{ color: 'rgba(234, 243, 255, 0.88)' }}>
+              <article className="sdt-card sdt-card--dark">
+                <h2 className="sdt-card-title" style={{ color: '#FFFFFF' }}>Conclusion</h2>
+                <p className="sdt-card-text" style={{ color: 'rgba(226, 232, 240, 0.9)' }}>
                   {service.conclusion}
                 </p>
               </article>
 
-              {/* FAQs Accordion */}
+              {/* FAQs */}
               {service.faqs && service.faqs.length > 0 && (
-                <article className="detail-card glass-surface reflective-border reveal-up">
-                  <h2 className="detail-card-title">Frequently Asked Questions (FAQs)</h2>
-                  <div className="faq-list">
+                <article className="sdt-card">
+                  <h2 className="sdt-card-title">Frequently Asked Questions (FAQs)</h2>
+                  <div className="sdt-faq-list">
                     {service.faqs.map((faq, idx) => {
                       const isOpen = openFaq === idx;
                       return (
-                        <div key={faq.q} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
+                        <div key={faq.q} className={`sdt-faq-item${isOpen ? ' is-open' : ''}`}>
                           <button
                             type="button"
-                            className="faq-question"
+                            className="sdt-faq-question"
                             aria-expanded={isOpen}
                             onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                           >
@@ -189,7 +213,7 @@ export default function ServiceDetailPage({ service }) {
                               aria-hidden="true"
                             />
                           </button>
-                          {isOpen && <p className="faq-answer">{faq.a}</p>}
+                          {isOpen && <p className="sdt-faq-answer">{faq.a}</p>}
                         </div>
                       );
                     })}
@@ -198,45 +222,45 @@ export default function ServiceDetailPage({ service }) {
               )}
             </div>
 
-            {/* Right Sticky Sidebar */}
-            <aside className="service-detail-sidebar">
-              <TiltGlassCard dark maxTilt={4} className="sidebar-cta-card">
-                <h3 className="font-serif" style={{ fontSize: '1.65rem', fontWeight: 600, color: '#FFFFFF' }}>
-                  Book a Consultation
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-on-dark-muted)', marginTop: '8px', lineHeight: 1.6 }}>
-                  In-person appointments across Wanowrie &amp; Kondhwa, Pune, and online consultations on appointment basis.
+            {/* Right sticky sidebar */}
+            <aside className="sdt-sidebar">
+              {/* Book Consultation card */}
+              <div className="sdt-sidebar-cta-card">
+                <div className="sdt-sidebar-cta-glow" aria-hidden="true" />
+                <h3 className="sdt-sidebar-cta-title">Book a Consultation</h3>
+                <p className="sdt-sidebar-cta-desc">
+                  In-person appointments across Wanowrie &amp; Kondhwa, Pune,
+                  and online consultations on appointment basis.
                 </p>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '18px' }}>
-                  <a href={SITE_META.primaryPhoneHref} className="sidebar-contact-row">
+                <div className="sdt-sidebar-contacts">
+                  <a href={SITE_META.primaryPhoneHref} className="sdt-sidebar-contact-row">
                     <Phone size={16} color="#45C9FF" aria-hidden="true" />
                     <span>{SITE_META.primaryPhoneDisplay}</span>
                   </a>
-                  <a href={APPOINTMENT_DATA.emailHref} className="sidebar-contact-row">
+                  <a href={APPOINTMENT_DATA.emailHref} className="sdt-sidebar-contact-row">
                     <Mail size={16} color="#45C9FF" aria-hidden="true" />
                     <span>{APPOINTMENT_DATA.email}</span>
                   </a>
-                  <div className="sidebar-contact-row" style={{ alignItems: 'flex-start' }}>
+                  <div className="sdt-sidebar-contact-row" style={{ alignItems: 'flex-start' }}>
                     <MapPin size={16} color="#45C9FF" style={{ flexShrink: 0, marginTop: '3px' }} aria-hidden="true" />
                     <span style={{ fontSize: '0.84rem', lineHeight: 1.5 }}>{APPOINTMENT_DATA.address}</span>
                   </div>
                 </div>
 
-                <Link to={SITE_META.contactUrl} className="btn-sky" style={{ width: '100%', marginTop: '20px' }}>
+                <Link to={SITE_META.contactUrl} className="btn-sdt-sidebar-primary">
                   <CalendarCheck size={16} aria-hidden="true" />
                   <span>Make An Appointment</span>
                 </Link>
-              </TiltGlassCard>
+              </div>
 
-              <div className="detail-card glass-surface reflective-border" style={{ padding: '24px' }}>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '14px' }}>
-                  Related Services
-                </h3>
-                <ul className="sidebar-related-list">
+              {/* Related Services */}
+              <div className="sdt-sidebar-related-card">
+                <h3 className="sdt-sidebar-related-title">Related Services</h3>
+                <ul className="sdt-sidebar-related-list">
                   {relatedServices.map((rel) => (
                     <li key={rel.id}>
-                      <Link to={rel.href} className="sidebar-related-link">
+                      <Link to={rel.href} className="sdt-sidebar-related-link">
                         <span>{rel.title}</span>
                         <ArrowRight size={15} aria-hidden="true" />
                       </Link>
@@ -249,7 +273,62 @@ export default function ServiceDetailPage({ service }) {
         </div>
       </section>
 
-      <ClinicLocations />
-    </>
+      {/* ─── 3. CONSULTATION LOCATIONS ─── */}
+      <section className="sdt-locations-section" aria-label="Consultation Locations">
+        <div className="container">
+          <div className="sdt-sec-header">
+            <h2 className="sdt-sec-title">
+              <MapPin size={24} color="#0759D8" aria-hidden="true" />
+              Consultation Locations
+            </h2>
+            <p className="sdt-sec-subtitle">Available at leading centres in Pune</p>
+          </div>
+
+          <div className="sdt-locations-grid">
+            {LOCATION_ITEMS.map((loc) => (
+              <div key={loc.id} className="sdt-loc-card">
+                <div className="sdt-loc-top">
+                  <div className="sdt-loc-dot" aria-hidden="true" />
+                  <h3 className="sdt-loc-name">{loc.name}</h3>
+                </div>
+                <div className="sdt-loc-row">
+                  <Clock size={14} color="#0759D8" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{loc.timing}</span>
+                </div>
+                <div className="sdt-loc-row sdt-loc-note">
+                  <Video size={13} color="#0759D8" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>{loc.note}</span>
+                </div>
+                <a href={loc.phoneHref} className="btn-sdt-loc-phone">
+                  <Phone size={14} aria-hidden="true" />
+                  <span>{loc.phoneDisplay}</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 4. FINAL BANNER ─── */}
+      <section className="sdt-banner-section">
+        <div className="container">
+          <div className="sdt-final-banner">
+            <div className="sdt-banner-glow-1" aria-hidden="true" />
+            <div className="sdt-banner-glow-2" aria-hidden="true" />
+            <div className="sdt-banner-content">
+              <h2 className="sdt-banner-quote">"Healing Minds,<br />Transforming Lives"</h2>
+              <p className="sdt-banner-desc">
+                Compassionate, evidence-based and personalized psychiatric care for a healthier mind and a better quality of life.
+              </p>
+            </div>
+            <Link to={SITE_META.contactUrl} className="btn-sdt-banner">
+              <CalendarCheck size={18} color="#075BEA" aria-hidden="true" />
+              <span>Make An Appointment</span>
+              <ArrowRight size={15} color="#075BEA" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
