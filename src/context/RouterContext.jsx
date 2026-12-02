@@ -13,7 +13,7 @@ export function RouterProvider({ children }) {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = useCallback((to) => {
+  const navigate = useCallback((to, options = {}) => {
     if (!to) return;
     if (to.startsWith('http://') || to.startsWith('https://') || to.startsWith('tel:') || to.startsWith('mailto:')) {
       window.open(to, to.startsWith('http') ? '_blank' : '_self', 'noopener,noreferrer');
@@ -24,7 +24,11 @@ export function RouterProvider({ children }) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    window.history.pushState({}, '', next);
+    if (options.replace) {
+      window.history.replaceState({}, '', next);
+    } else {
+      window.history.pushState({}, '', next);
+    }
     setPath(next);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);

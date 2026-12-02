@@ -1,0 +1,80 @@
+{
+  "redirects": [
+    {
+      "source": "/depression",
+      "destination": "/best-depression-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/depression/",
+      "destination": "/best-depression-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/anxiety",
+      "destination": "/best-anxiety-disorders-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/anxiety/",
+      "destination": "/best-anxiety-disorders-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/schizophrenia",
+      "destination": "/best-schizophrenia-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/schizophrenia/",
+      "destination": "/best-schizophrenia-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/addiction",
+      "destination": "/best-de-addiction-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/addiction/",
+      "destination": "/best-de-addiction-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/bipolar-mood-disorders",
+      "destination": "/best-bipolar-mood-disorders-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/bipolar-mood-disorders/",
+      "destination": "/best-bipolar-mood-disorders-treatment-doctors-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep-disorder",
+      "destination": "/best-doctors-for-sleep-disorders-treatment-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/sleep-disorder/",
+      "destination": "/best-doctors-for-sleep-disorders-treatment-in-pune/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

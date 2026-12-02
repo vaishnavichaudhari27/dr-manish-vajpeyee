@@ -47,27 +47,60 @@ const PAGE_META = {
   },
 };
 
+const LEGACY_REDIRECTS = {
+  '/depression/': '/best-depression-treatment-doctors-in-pune/',
+  '/anxiety/': '/best-anxiety-disorders-treatment-doctors-in-pune/',
+  '/schizophrenia/': '/best-schizophrenia-treatment-doctors-in-pune/',
+  '/addiction/': '/best-de-addiction-treatment-doctors-in-pune/',
+  '/bipolar-mood-disorders/': '/best-bipolar-mood-disorders-treatment-doctors-in-pune/',
+  '/sleep-disorder/': '/best-doctors-for-sleep-disorders-treatment-in-pune/',
+  '/home/': '/',
+};
+
+const CANONICAL_BASE = 'https://bestpsychiatristsinpune.in';
+
+function setMetaTag(selector, attr, value) {
+  const el = document.querySelector(selector);
+  if (el && value) {
+    el.setAttribute(attr, value);
+  }
+}
+
 function AppShell() {
   const [loaded, setLoaded] = useState(false);
   const rootRef = useRef(null);
-  const { path } = useRouter();
+  const { path, navigate } = useRouter();
 
   const handleLoaderComplete = useCallback(() => {
     setLoaded(true);
   }, []);
 
-  // Update document title and meta description per route
+  // Client-side redirect for legacy WordPress short URLs
   useEffect(() => {
-    const service = SERVICE_DETAILS[path];
+    const target = LEGACY_REDIRECTS[path];
+    if (target) {
+      navigate(target, { replace: true });
+    }
+  }, [path, navigate]);
+
+  // Update document title, meta description, canonical & social tags per route
+  useEffect(() => {
+    const resolvedPath = LEGACY_REDIRECTS[path] || path;
+    const service = SERVICE_DETAILS[resolvedPath];
     const meta = service
       ? { title: service.metaTitle, description: service.metaDescription }
-      : PAGE_META[path] || PAGE_META['/'];
+      : PAGE_META[resolvedPath] || PAGE_META['/'];
+
+    const canonicalUrl = `${CANONICAL_BASE}${resolvedPath}`;
 
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) {
-      descEl.setAttribute('content', meta.description);
-    }
+    setMetaTag('meta[name="description"]', 'content', meta.description);
+    setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
+    setMetaTag('meta[property="og:title"]', 'content', meta.title);
+    setMetaTag('meta[property="og:description"]', 'content', meta.description);
+    setMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
+    setMetaTag('meta[name="twitter:title"]', 'content', meta.title);
+    setMetaTag('meta[name="twitter:description"]', 'content', meta.description);
   }, [path]);
 
   // GSAP animations on load and route change

@@ -8,7 +8,7 @@ import {
   Stethoscope,
   User,
 } from 'lucide-react';
-import { DOCTOR_PROFILE, SITE_META } from '../data/siteData';
+import { SITE_META } from '../data/siteData';
 import { Link } from '../context/RouterContext';
 import '../styles/about-page.css';
 

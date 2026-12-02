@@ -820,6 +820,23 @@ export const SERVICE_DETAILS = {
       "If you or someone you know is suffering from sexual disorder, take advantage of Dr. Manish Bajpayee's expertise and get help without any hesitation.",
     conclusion:
       "Dr. Manish Bajpayee's clinic treats sexual disorders through individual counseling, cognitive behavioral therapy (CBT), pharmacological treatment, and lifestyle changes, helping patients recover with dignity and confidence.",
-    faqs: [],
+    faqs: [
+      {
+        q: 'What are sexual disorders?',
+        a: 'Sexual disorders are conditions that affect a person’s sexual life, including low libido, arousal problems, premature or delayed ejaculation, erectile dysfunction, and sexual pain in women.',
+      },
+      {
+        q: 'What are the common causes of sexual disorders?',
+        a: 'They can occur due to mental stress or depression, hormonal imbalance, relationship challenges, physical illnesses, or excessive consumption of drugs or alcohol.',
+      },
+      {
+        q: 'How are sexual disorders treated at Dr. Manish Bajpayee’s clinic?',
+        a: 'Treatment includes individual counseling, Cognitive Behavioral Therapy (CBT), pharmacological treatment, and lifestyle changes tailored to each patient.',
+      },
+      {
+        q: 'Is consultation for sexual disorders confidential?',
+        a: 'Yes. Dr. Manish Bajpayee provides personalized and sensitive care so patients can share their concerns without hesitation or shame and receive proper treatment.',
+      },
+    ],
   },
 };

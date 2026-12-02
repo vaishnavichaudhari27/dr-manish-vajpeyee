@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bestpsychiatristsinpune.in/sitemap.xml
